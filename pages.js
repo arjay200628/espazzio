@@ -101,4 +101,3 @@ export function ContactPage() {
     h('div', { className: 'container section-space' }, h(Split, { photo: 'hero', title: 'Plan your visit.', text: 'For the current schedule, exact address, and real reservation inquiries, contact the café directly.' },
       h('a', { href: facebook, target: '_blank', rel: 'noreferrer', className: 'btn cafe-button' }, 'See Espazzio on Facebook'))));
 }
-
