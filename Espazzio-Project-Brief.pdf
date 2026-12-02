@@ -1,0 +1,62 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R /Annots [6 0 R 7 0 R] >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 1865 >>
+stream
+0.15 0.16 0.14 rg
+BT /F1 25 Tf 54 743 Td (Espazzio Cafe) Tj ET
+BT /F1 15 Tf 54 710 Td (Website Redesign / Student Project) Tj ET
+BT /F1 14 Tf 54 674 Td (Business reference) Tj ET
+BT /F1 11 Tf 54 652 Td (Espazzio is presented in the supplied references as a cafe in San Fernando,) Tj ET
+BT /F1 11 Tf 54 633 Td (Pampanga, with coffee, all-day breakfast, and quiet seating.) Tj ET
+BT /F1 11 Tf 54 614 Td (Espazzio on Facebook) Tj ET
+BT /F1 10 Tf 54 595 Td (https://www.facebook.com/p/Espazzio-61576575276889/) Tj ET
+BT /F1 14 Tf 54 564 Td (Why redesign the online experience?) Tj ET
+BT /F1 11 Tf 54 542 Td (The supplied posts show products and cafe moments one at a time. The redesign) Tj ET
+BT /F1 11 Tf 54 523 Td (gives visitors one place to browse sample prices, explore events, and plan a visit.) Tj ET
+BT /F1 14 Tf 54 491 Td (Design direction) Tj ET
+BT /F1 11 Tf 54 469 Td (Sage and cream, warm cafe photography, serif headings, and editorial layouts.) Tj ET
+BT /F1 14 Tf 54 437 Td (Website routes) Tj ET
+BT /F1 11 Tf 54 415 Td (/ Home   /menu Digital menu   /about Our story   /experience Cafe experiences) Tj ET
+BT /F1 11 Tf 54 396 Td (/gallery Photo journal   /events Sample activities   /reservation Demo booking) Tj ET
+BT /F1 11 Tf 54 377 Td (/contact Visit information   /cart Draft order and simulated checkout) Tj ET
+BT /F1 14 Tf 54 345 Td (Demonstration scope) Tj ET
+BT /F1 11 Tf 54 323 Td (The menu, prices, events, team profiles, and guest notes are sample content.) Tj ET
+BT /F1 11 Tf 54 304 Td (Reservations and checkout are simulations. Visit Facebook for current details.) Tj ET
+BT /F1 14 Tf 54 272 Td (Run the project) Tj ET
+BT /F1 11 Tf 54 250 Td (Install Node.js 22+ and Git. Clone the repository, run npm ci, then npm start.) Tj ET
+BT /F1 11 Tf 54 231 Td (Open http://localhost:3000 and see README.md for Windows and macOS instructions.) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Annot /Subtype /Link /Rect [54 611 380 626] /Border [0 0 0] /A << /S /URI /URI (https://www.facebook.com/p/Espazzio-61576575276889/) >> >>
+endobj
+7 0 obj
+<< /Type /Annot /Subtype /Link /Rect [54 592 380 607] /Border [0 0 0] /A << /S /URI /URI (https://www.facebook.com/p/Espazzio-61576575276889/) >> >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000263 00000 n 
+0000000333 00000 n 
+0000002249 00000 n 
+0000002413 00000 n 
+trailer
+<< /Root 1 0 R /Size 8 >>
+startxref
+2577
+%%EOF
