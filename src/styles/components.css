@@ -49,21 +49,20 @@
 .split { display: grid; grid-template-columns: 1.12fr 1fr; align-items: center; gap: clamp(2rem, 6vw, 5.5rem); }
 .split img { aspect-ratio: 5 / 4; border-radius: 3px; }
 .split-reverse img { order: 2; }
-.experience-band, .visit-band { background: var(--sage); color: white; }
-.experience-band .muted, .visit-band .muted { color: #f4e9dc; }
-.experience-list { display: grid; gap: clamp(3.25rem, 8vw, 7rem); }
+.visit-band { background: var(--sage); color: white; }
+.visit-band .muted { color: #f4e9dc; }
 .menu-tools { margin-bottom: 1.6rem; }
 .form-control, .form-select { background-color: #fffdf8; border: 1px solid var(--line); border-radius: 3px; color: var(--ink); margin-top: .25rem; }
 .form-control:focus, .form-select:focus { background-color: #fffdf8; border-color: var(--sage); box-shadow: 0 0 0 .2rem #58655d35; }
 label { font-weight: 600; }
 .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2rem); }
-.product-card, .event-card { min-width: 0; background: #fffaf2; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+.product-card { min-width: 0; background: #fffaf2; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
 .product-image, .gallery-grid button { position: relative; display: block; padding: 0; border: 0; width: 100%; overflow: hidden; background: var(--cream); }
-.product-image img, .event-card img { aspect-ratio: 4 / 3; }
+.product-image img { aspect-ratio: 4 / 3; }
 .product-image img, .gallery-grid img { transition: transform .35s ease; }
 .product-image:hover img, .gallery-grid button:hover img { transform: scale(1.04); }
 .product-label { position: absolute; left: .75rem; top: .75rem; background: var(--ivory); color: var(--ink); border-radius: 2px; padding: .35rem .6rem; font-weight: 700; font-size: .8rem; }
-.product-copy, .event-card > div { padding: 1.15rem; }
+.product-copy { padding: 1.15rem; }
 .product-copy p { margin-bottom: .55rem; }
 .product-meta { color: var(--muted); font-size: .86rem; }
 .team-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
