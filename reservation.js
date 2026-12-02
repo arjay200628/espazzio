@@ -45,7 +45,7 @@ export default function ReservationPage() {
     h('div', { className: 'row g-3' }, fields.map(([name, label, type, options]) =>
       h('label', { key: name, className: 'col-sm-6' }, label, h('input', {
         ...options, name, type, required: true, className: 'form-control', min: name === 'date' ? today() : options.min
-      }))),
+      })))),
     h('label', { className: 'd-block mt-3' }, 'Special requests (optional)',
       h('textarea', { className: 'form-control', name: 'requests', rows: 3, maxLength: 400 })),
     error && h('p', { className: 'form-error mt-3', role: 'alert' }, error),

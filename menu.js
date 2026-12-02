@@ -17,7 +17,8 @@ export function ProductCard({ product, onSelect }) {
 
 export function MenuBrowser({ preview = false, onSelect }) {
   const params = new URLSearchParams(location.search);
-  const [category, setCategory] = useState(params.get('category') || 'All');
+  const categoryParam = params.get('category');
+  const [category, setCategory] = useState(categories.includes(categoryParam) ? categoryParam : 'All');
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState('featured');
   const choices = ['All', ...categories];

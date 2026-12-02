@@ -1,6 +1,6 @@
 export const facebook = 'https://www.facebook.com/p/Espazzio-61576575276889/';
 export const photos = {
-  hero: ['1501339847302-ac426a4a7cbb', 'Warm café interior with timber tables'],
+  hero: ['1501339847302-ac426a4a7cbb', 'Pendant lamps and an illuminated café sign'],
   cafe: ['1554118811-1e0d58224f24', 'Sunlit café with plants and wood furniture'],
   pour: ['1442512595331-e89e73853f31', 'Fresh coffee being prepared'],
   latte: ['1541167760496-1628856ab772', 'Coffee with latte art'],
