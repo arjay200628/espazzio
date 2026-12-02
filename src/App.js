@@ -5,10 +5,7 @@ import { OrderSummary } from './components/OrderSummary.js';
 import { GalleryDialog } from './components/Gallery.js';
 import { Home } from './pages/Home.js';
 import { MenuPage } from './pages/Menu.js';
-import { AboutPage } from './pages/About.js';
-import { ExperiencePage } from './pages/Experience.js';
 import { GalleryPage } from './pages/Gallery.js';
-import { EventsPage } from './pages/Events.js';
 import { ContactPage } from './pages/Contact.js';
 import { CartPage } from './pages/Cart.js';
 import { NotFound } from './pages/NotFound.js';
@@ -106,10 +103,7 @@ export function App() {
   const pages = {
     '/': h(Home, { onSelect: setProduct, onGallery: setGalleryIndex }),
     '/menu': h(MenuPage, { onSelect: setProduct }),
-    '/about': h(AboutPage),
-    '/experience': h(ExperiencePage),
     '/gallery': h(GalleryPage, { onGallery: setGalleryIndex }),
-    '/events': h(EventsPage),
     '/reservation': h(ReservationPage),
     '/contact': h(ContactPage),
         '/cart': h(CartPage, orderProps)

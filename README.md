@@ -23,12 +23,9 @@ Open http://localhost:3000. On Windows, use `npm.cmd ci` and `npm.cmd start` if 
 
 | Route | Screen |
 | --- | --- |
-| `/` | Homepage with signature drinks, breakfast, café experiences, interactive menu preview, promotions, sample team and guest notes, gallery, FAQ, and visit information |
+| `/` | Homepage with the Espazzio story, signature drinks, breakfast, interactive menu preview, a sample seasonal special, sample team and guest notes, gallery, FAQ, and visit information |
 | `/menu` | Digital catalog with 11 categories, text search, price sorting, and product details |
-| `/about` | Café background and sample team roles |
-| `/experience` | Six café experiences illustrated with alternating photos and text |
 | `/gallery` | Photo journal with a keyboard-dismissible preview and image navigation |
-| `/events` | Six sample events and promotions |
 | `/reservation` | Validated booking form, review dialog, and simulated confirmation in Philippine time |
 | `/contact` | Location overview and the café Facebook reference |
 | `/cart` | Editable order, item quantities, subtotal, total, and simulated checkout |
