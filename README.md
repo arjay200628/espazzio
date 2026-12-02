@@ -4,7 +4,7 @@ A responsive student redesign for Espazzio, a neighborhood café featured in the
 
 ## Why redesign the online experience?
 
-The supplied posts introduced the café through individual photos and announcements. A visitor trying to plan a visit would need to look through separate posts for drinks, food, events, and directions. This redesign puts those tasks in a responsive site with an informative homepage and persistent navigation. The menu supports search, filtering, and price comparisons. The cart and reservation screens demonstrate how ordering and booking could work. The sage, warm cream, ivory, coffee brown, and charcoal palette comes from the supplied references.
+The supplied posts introduced the café through individual photos and announcements. A visitor trying to plan a visit would need to look through separate posts for drinks, food, events, and directions. This redesign puts those tasks in a responsive site with an informative homepage and persistent navigation. The menu supports search, filtering, and price comparisons. The cart demonstrates how customers could customize and preview an order. The sage, warm cream, ivory, coffee brown, and charcoal palette comes from the supplied references.
 
 ## Run locally on Windows or macOS
 
@@ -66,7 +66,6 @@ Run `npm.cmd run build` in Windows PowerShell or `npm run build` on macOS. Webpa
 | `/` | Homepage with the Espazzio story, signature drinks, breakfast, interactive menu preview, a sample seasonal special, sample team and guest notes, gallery, FAQ, and visit information |
 | `/menu` | Digital catalog with 11 categories, text search, price sorting, and product details |
 | `/gallery` | Photo journal with a keyboard-dismissible preview and image navigation |
-| `/reservation` | Validated booking form, review dialog, and simulated confirmation in Philippine time |
 | `/contact` | Location overview and the café Facebook reference |
 | `/cart` | Editable order, item quantities, subtotal, total, and simulated checkout |
 
@@ -75,12 +74,11 @@ Run `npm.cmd run build` in Windows PowerShell or `npm run build` on macOS. Webpa
 1. Open **Our Menu**, search for Spanish Latte, sort by price, and switch categories. Try a search with no matches to see the empty state.
 2. Open a drink, choose a size and temperature, add a note, and add it to your order. Try the Butter Croissant to see a sold-out item.
 3. Open the shopping bag, adjust quantities, preview the order, and simulate checkout. Reload the page to see that the cart persists on this device.
-4. Open **Reserve a Table**. Try a past date or time, then enter valid sample details and confirm the demo request.
-5. On a narrow screen, open the mobile navigation, visit the gallery, and advance through images. On the homepage, expand a FAQ and try the back-to-top button.
+4. On a narrow screen, open the mobile navigation, visit the gallery, and advance through images. On the homepage, expand a FAQ and try the back-to-top button.
 
 ## Implementation
 
-React 19 uses `React.createElement()` and hooks. Bootstrap classes, Bootswatch Lux, and custom CSS style the manually built interface. The History API handles internal navigation, including browser Back and Forward. Native dialogs provide keyboard focus containment and Escape dismissal. Webpack bundles the JavaScript and CSS, and the reservation screen loads as a separate chunk. The project is organized by responsibility:
+React 19 uses `React.createElement()` and hooks. Bootstrap classes, Bootswatch Lux, and custom CSS style the manually built interface. The History API handles internal navigation, including browser Back and Forward. Native dialogs provide keyboard focus containment and Escape dismissal. Webpack bundles the JavaScript and CSS. The project is organized by responsibility:
 
 - `public/` holds the HTML template, café photos, and local fonts.
 - `src/index.js` starts React and imports the site styles. `src/App.js` manages navigation, shared dialogs, and cart state.
@@ -89,7 +87,7 @@ React 19 uses `React.createElement()` and hooks. Bootstrap classes, Bootswatch L
 - `src/data/` contains illustrative content, image metadata, and product records.
 - `src/styles/` contains global, component, and responsive CSS.
 
-Products, prices, availability, promotions, staff profiles, and guest notes are examples. The cart is stored in browser `localStorage` under `espazzio-cart-v1`. Reservation details stay in React state and reset on page navigation or reload. The site has no payment flow, database, order submission, or live bookings.
+Products, prices, availability, promotions, staff profiles, and guest notes are examples. The cart is stored in browser `localStorage` under `espazzio-cart-v1`. The site has no payment flow, database, or order submission.
 
 ## References
 

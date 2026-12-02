@@ -1,4 +1,4 @@
-import { Fragment, Suspense, lazy, useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { Dialog, Footer, h, Link, routes } from './components/ui.js';
 import { ProductDetails } from './components/ProductDetails.js';
 import { OrderSummary } from './components/OrderSummary.js';
@@ -9,8 +9,6 @@ import { GalleryPage } from './pages/Gallery.js';
 import { ContactPage } from './pages/Contact.js';
 import { CartPage } from './pages/Cart.js';
 import { NotFound } from './pages/NotFound.js';
-
-const ReservationPage = lazy(() => import('./pages/Reservation.js'));
 
 const cartStorageKey = 'espazzio-cart-v1';
 
@@ -33,9 +31,8 @@ function Header({ path, count, openCart }) {
     h('div', { className: 'announcement' }, 'Coffee, all-day breakfast & slow afternoons'),
     h('div', { className: 'container navbar-layout' },
       h(Link, { to: '/', className: 'wordmark', 'aria-label': 'Espazzio home' }, 'Espazzio.'),
-      h('nav', { className: 'desktop-nav', 'aria-label': 'Main navigation' }, routes.filter(([to]) => !['/reservation', '/cart', '/gallery'].includes(to)).map(navLink)),
+      h('nav', { className: 'desktop-nav', 'aria-label': 'Main navigation' }, routes.filter(([to]) => !['/cart', '/gallery'].includes(to)).map(navLink)),
       h('div', { className: 'nav-actions' },
-        h(Link, { to: '/reservation', className: 'btn cafe-button nav-book', 'aria-current': path === '/reservation' ? 'page' : undefined }, 'Reserve a table'),
         h('button', { type: 'button', className: 'cart-toggle', onClick: openCart, 'aria-label': 'Open cart, ' + count + ' items' },
           h('span', { className: 'bag-icon', 'aria-hidden': 'true' }), h('span', { className: 'cart-count' }, count)),
         h('button', { type: 'button', className: 'mobile-toggle', 'aria-expanded': expanded, 'aria-controls': 'mobile-navigation',
@@ -104,7 +101,6 @@ export function App() {
     '/': h(Home, { onSelect: setProduct, onGallery: setGalleryIndex }),
     '/menu': h(MenuPage, { onSelect: setProduct }),
     '/gallery': h(GalleryPage, { onGallery: setGalleryIndex }),
-    '/reservation': h(ReservationPage),
     '/contact': h(ContactPage),
         '/cart': h(CartPage, orderProps)
   };
@@ -112,7 +108,7 @@ export function App() {
     h('a', { href: '#main', className: 'skip-link' }, 'Skip to content'),
     h(Header, { key: navVersion, path, count, openCart: () => setDrawer(true) }),
     h('main', { id: 'main', tabIndex: -1 },
-      h('div', { key: navVersion, className: 'page-content' }, h(Suspense, { fallback: h('p', { className: 'container section-space', role: 'status' }, 'Loading page…') }, Object.hasOwn(pages, path) ? pages[path] : h(NotFound)))),
+      h('div', { key: navVersion, className: 'page-content' }, Object.hasOwn(pages, path) ? pages[path] : h(NotFound))),
     h(Footer),
     product && h(ProductDetails, { key: product.id, product, onClose: () => setProduct(null), onAdd: add }),
     galleryIndex !== null && h(GalleryDialog, { index: galleryIndex, setIndex: setGalleryIndex, close: () => setGalleryIndex(null) }),

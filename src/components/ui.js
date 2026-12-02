@@ -6,7 +6,7 @@ import { imageAssets } from '../data/images.js';
 export const h = React.createElement;
 export const routes = [
   ['/', 'Home'], ['/menu', 'Our Menu'],
-  ['/gallery', 'Gallery'], ['/reservation', 'Reserve a Table'], ['/contact', 'Visit Us'], ['/cart', 'Your Order']
+  ['/gallery', 'Gallery'], ['/contact', 'Visit Us'], ['/cart', 'Your Order']
 ];
 
 export function Link({ to, children, ...props }) {
