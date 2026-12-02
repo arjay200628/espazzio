@@ -1,7 +1,8 @@
 import React, { useEffect, useRef } from 'react';
-import { facebook, photos } from './data.js';
+import { facebook } from '../data/site.js';
+import { photos } from '../data/gallery.js';
 
-import { imageAssets } from './images.js';
+import { imageAssets } from '../data/images.js';
 export const h = React.createElement;
 export const routes = [
   ['/', 'Home'], ['/menu', 'Our Menu'], ['/about', 'Our Story'], ['/experience', 'The Experience'],

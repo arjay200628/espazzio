@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Dialog, h, PageIntro, Photo } from './ui.js';
+import { Dialog, h, PageIntro, Photo } from '../components/ui.js';
 
 const manila = 'Asia/Manila';
 const today = () => new Intl.DateTimeFormat('en-CA', {

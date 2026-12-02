@@ -2,7 +2,7 @@ import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 import webpack from 'webpack';
-import config from './webpack.config.cjs';
+import config from './webpack.config.js';
 
 const root = resolve('dist');
 const compiler = webpack({ ...config, mode: 'development' });

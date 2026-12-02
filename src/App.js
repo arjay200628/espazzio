@@ -1,12 +1,19 @@
-import { createRoot } from 'react-dom/client';
 import { Fragment, Suspense, lazy, useEffect, useState } from 'react';
-import 'bootswatch/dist/lux/bootstrap.min.css';
-import './style.css';
-import './interaction.css';
-import { Dialog, Footer, h, Link, PageIntro, routes } from './ui.js';
-import { MenuPage, OrderSummary, ProductDetails } from './menu.js';
-import { AboutPage, ContactPage, EventsPage, ExperiencePage, GalleryDialog, GalleryPage, Home } from './pages.js';
-const ReservationPage = lazy(() => import('./reservation.js'));
+import { Dialog, Footer, h, Link, routes } from './components/ui.js';
+import { ProductDetails } from './components/ProductDetails.js';
+import { OrderSummary } from './components/OrderSummary.js';
+import { GalleryDialog } from './components/Gallery.js';
+import { Home } from './pages/Home.js';
+import { MenuPage } from './pages/Menu.js';
+import { AboutPage } from './pages/About.js';
+import { ExperiencePage } from './pages/Experience.js';
+import { GalleryPage } from './pages/Gallery.js';
+import { EventsPage } from './pages/Events.js';
+import { ContactPage } from './pages/Contact.js';
+import { CartPage } from './pages/Cart.js';
+import { NotFound } from './pages/NotFound.js';
+
+const ReservationPage = lazy(() => import('./pages/Reservation.js'));
 
 const cartStorageKey = 'espazzio-cart-v1';
 
@@ -39,7 +46,7 @@ function Header({ path, count, openCart }) {
     h('nav', { id: 'mobile-navigation', hidden: !expanded, className: 'mobile-nav', 'aria-label': 'Mobile navigation' }, routes.map(navLink)));
 }
 
-function App() {
+export function App() {
   const [url, setUrl] = useState(location.pathname + location.search);
   const [navVersion, setNavVersion] = useState(0);
   const [items, setItems] = useState(readCart);
@@ -105,15 +112,13 @@ function App() {
     '/events': h(EventsPage),
     '/reservation': h(ReservationPage),
     '/contact': h(ContactPage),
-    '/cart': h('div', null, h(PageIntro, { label: 'Demo order', title: 'Your order.', text: 'Review your café picks and try the demo checkout.' }),
-      h('div', { className: 'container section-space cart-page' }, h(OrderSummary, orderProps)))
+        '/cart': h(CartPage, orderProps)
   };
   return h(Fragment, null,
     h('a', { href: '#main', className: 'skip-link' }, 'Skip to content'),
     h(Header, { key: navVersion, path, count, openCart: () => setDrawer(true) }),
     h('main', { id: 'main', tabIndex: -1 },
-      h('div', { key: navVersion, className: 'page-content' }, h(Suspense, { fallback: h('p', { className: 'container section-space', role: 'status' }, 'Loading page…') }, Object.hasOwn(pages, path) ? pages[path] : h('div', { className: 'container section-space' },
-        h('h1', null, 'Page unavailable'), h(Link, { to: '/', className: 'btn cafe-button' }, 'Back to home'))))),
+      h('div', { key: navVersion, className: 'page-content' }, h(Suspense, { fallback: h('p', { className: 'container section-space', role: 'status' }, 'Loading page…') }, Object.hasOwn(pages, path) ? pages[path] : h(NotFound)))),
     h(Footer),
     product && h(ProductDetails, { key: product.id, product, onClose: () => setProduct(null), onAdd: add }),
     galleryIndex !== null && h(GalleryDialog, { index: galleryIndex, setIndex: setGalleryIndex, close: () => setGalleryIndex(null) }),
@@ -124,5 +129,3 @@ function App() {
         h('button', { type: 'button', className: 'icon-button', 'aria-label': 'Dismiss notification', onClick: () => setToast(null) }, '×'))),
     showTop && h('button', { type: 'button', className: 'top-button', onClick: () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }), 'aria-label': 'Back to top' }, '↑'));
 }
-
-createRoot(document.getElementById('root')).render(h(App));
