@@ -43,12 +43,19 @@ Open http://localhost:3000. On Windows, use `npm.cmd ci` and `npm.cmd start` if 
 
 ## Implementation
 
-React 19 uses `React.createElement()` and hooks. Bootstrap classes, Bootswatch Lux, and custom CSS style the manually built interface. The History API handles internal navigation, including browser Back and Forward. Native dialogs provide keyboard focus containment and Escape dismissal. Webpack bundles the JavaScript and CSS, and the reservation screen loads as a separate chunk. `data.js` contains sample menu, event, team, and FAQ records. `menu.js` contains reusable product and order components. `pages.js` contains the café pages. `reservation.js` contains booking validation. `ui.js` contains shared navigation, photo, heading, and dialog components.
+React 19 uses `React.createElement()` and hooks. Bootstrap classes, Bootswatch Lux, and custom CSS style the manually built interface. The History API handles internal navigation, including browser Back and Forward. Native dialogs provide keyboard focus containment and Escape dismissal. Webpack bundles the JavaScript and CSS, and the reservation screen loads as a separate chunk. The project is organized by responsibility:
+
+- `public/` holds the HTML template, café photos, and local fonts.
+- `src/index.js` starts React and imports the site styles. `src/App.js` manages navigation, shared dialogs, and cart state.
+- `src/pages/` contains one file per route, plus `NotFound.js` for unknown URLs.
+- `src/components/` contains the reusable menu, gallery, dialog, and other UI components.
+- `src/data/` contains illustrative content, image metadata, and product records.
+- `src/styles/` contains global, component, and responsive CSS.
 
 Products, prices, availability, promotions, staff profiles, and guest notes are examples. The cart is stored in browser `localStorage` under `espazzio-cart-v1`. Reservation details stay in React state and reset on page navigation or reload. The site has no payment flow, database, order submission, or live bookings.
 
 ## References
 
 - [Espazzio on Facebook](https://www.facebook.com/p/Espazzio-61576575276889/)
-- Illustrative photography from [Unsplash](https://unsplash.com/license). Original photo IDs and descriptions appear in `data.js`.
+- Illustrative photography from [Unsplash](https://unsplash.com/license). Original photo IDs and descriptions appear in `src/data/gallery.js`.
 - [Project brief PDF](Espazzio-Project-Brief.pdf)
