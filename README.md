@@ -8,16 +8,56 @@ The supplied posts introduced the café through individual photos and announceme
 
 ## Run locally on Windows or macOS
 
-Install Node.js 22 or newer with npm from [Node.js](https://nodejs.org/en/download) and install Git. The project was developed with Node.js 24. Run these commands in PowerShell, Command Prompt, or macOS Terminal.
+Install Git and Node.js 22 or newer with npm. If you just installed Node.js, reopen your terminal. If you use the VS Code terminal on Windows, fully close and reopen VS Code so it picks up your updated PATH. [Node.js downloads](https://nodejs.org/en/download)
+
+### Windows PowerShell
+
+Check that Git, Node.js, and npm are available, then clone and start the project.
+
+```powershell
+git --version
+node --version
+npm.cmd --version
+
+git clone https://github.com/arjay200628/espazzio.git
+cd espazzio
+npm.cmd ci
+npm.cmd start
+```
+
+If you already cloned the project, open a terminal in the folder containing `package.json` and run the last two commands.
+
+If PowerShell says `npm` or `npm.cmd` is not recognized, reopen VS Code or PowerShell first. If Node.js is installed in the default Windows location, you can add it to your current session and retry.
+
+```powershell
+$env:Path += ';C:\Program Files\nodejs'
+npm.cmd --version
+```
+
+If `C:\Program Files\nodejs\npm.cmd` is missing, install Node.js or use the directory where you installed it. Use `npm.cmd` in PowerShell if its execution policy blocks `npm.ps1`.
+
+### macOS Terminal
 
 ```sh
+git --version
+node --version
+npm --version
+
 git clone https://github.com/arjay200628/espazzio.git
 cd espazzio
 npm ci
 npm start
 ```
 
-Open http://localhost:3000. On Windows, use `npm.cmd ci` and `npm.cmd start` if PowerShell blocks npm scripts. On either platform, stop the preview with Ctrl+C. Run `npm run build` to create the production bundle in `dist/`. When hosting the bundle, configure the static host to serve `index.html` for SPA routes. The included preview server already does this for local development and serves only the built files.
+If you already cloned the project, run `npm ci` and `npm start` from the folder containing `package.json`.
+
+### Open the site
+
+When the terminal prints the preview URL, open [http://localhost:3000](http://localhost:3000) in your browser. Keep the terminal open while using the preview. Press **Ctrl+C** to stop it. If port 3000 is already in use, open the existing preview or stop the process using that port before restarting.
+
+### Build for production
+
+Run `npm.cmd run build` in Windows PowerShell or `npm run build` on macOS. Webpack writes the production files to `dist/`. If you deploy that folder to a static host, configure it to serve `index.html` for SPA routes.
 
 ## Routes
 
